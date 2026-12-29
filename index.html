@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1018">
+  <meta name="description" content="MOTION is an independent interactive 3D automotive concept studio. Explore five genuine licensed car meshes, customize the exterior and step into a modeled cockpit.">
+  <title>MOTION — Interactive 3D Car Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#studio" aria-label="MOTION car studio">
+      <svg width="38" height="34" viewBox="0 0 38 34" fill="none" aria-hidden="true"><path d="M2 26 14 5h7l-5 10 11-10h9L24 26h-7l7-13-14 13H2Z" fill="currentColor"/><path d="M21 29h15" stroke="#79c5f5" stroke-width="2"/></svg>
+      <span>MOTION<span class="brand-sub">3D CAR STUDIO</span></span>
+    </a>
+    <div class="topbar-note"><span class="online-indicator"></span><span>REAL-TIME CONFIGURATOR</span></div>
+    <a class="about-link" href="#about">Project details</a>
+  </header>
+
+  <main id="studio">
+    <section class="showroom-scroll" id="showroom-scroll" aria-label="Cinematic 3D experience">
+      <div class="showroom-sticky">
+    <div class="studio-grid">
+      <section class="visual" aria-label="Interactive vehicle viewer">
+        <div id="stage" class="stage" data-light="studio" data-mode="exterior">
+          <div class="hero-type" id="hero-type" aria-hidden="true">MOTION</div>
+          <div class="hero-story"><span id="chapter-count">01 / 04</span><h1 id="chapter-title">Made to move.</h1><p id="chapter-copy">Explore the BMW M4 F82 in fully interactive 3D.</p></div>
+          <button class="chapter-next" id="chapter-next" aria-label="Next showroom chapter"><span>SCROLL TO EXPLORE</span><span>↓</span></button>
+          <label class="hero-model-picker"><span>MODEL</span><select id="hero-model" aria-label="Select vehicle model"></select></label>
+          <button class="customize-toggle" id="customize-toggle" aria-expanded="false">Customize <b>↗</b></button>
+          <div class="stage-label">
+            <div class="concept-tag"><span id="model-code">F82</span><span>REAL CAR SERIES</span></div>
+            <h2 id="model-title">BMW M4 F82</h2>
+            <p id="model-type">Performance coupé</p>
+          </div>
+          <div class="viewport" id="viewport" tabindex="0" role="application" aria-label="3D car. Drag to rotate. Arrow keys rotate; plus and minus zoom. Enter opens the cabin. Escape exits the cabin.">
+            <div class="render-notice" id="render-notice"><span class="loader-ring"></span>Preparing 3D studio</div>
+          </div>
+          <div class="stage-corner">
+            <span id="mode-label">EXTERIOR VIEW</span>
+            <span id="stage-light">STUDIO LIGHT</span>
+          </div>
+          <div class="zoom-tools" aria-label="Zoom controls">
+            <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+            <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+          </div>
+          <p class="stage-hint" id="stage-hint">Drag to orbit · + / − to zoom · Click driver door to enter</p>
+          <div class="view-indicator"><span class="view-dot"></span><span>LIVE 3D</span></div>
+        </div>
+
+        <div class="view-toolbar">
+          <div class="toolbar-left">
+            <div class="segmented views" id="exterior-views" aria-label="Exterior view">
+              <button data-view="front" title="Front view">Front</button>
+              <button data-view="three-quarter" class="is-active" aria-pressed="true" title="Three-quarter view">¾ view</button>
+              <button data-view="side" title="Driver side">Side</button>
+              <button data-view="rear" title="Rear view">Rear</button>
+            </div>
+            <div class="segmented views hidden" id="interior-views" aria-label="Interior view">
+              <button data-cabin-view="dashboard" class="is-active" aria-pressed="true">Dashboard</button>
+              <button data-cabin-view="seats">Seats</button>
+            </div>
+            <button id="orbit-toggle" class="icon-button" title="Toggle automatic rotation" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="6" stroke="currentColor" stroke-width="1.5"/><path d="m17 5 3 2-3 3M7 19l-3-2 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Auto orbit</span>
+            </button>
+          </div>
+          <button id="door-preview" class="icon-button door-preview" aria-pressed="false" title="Open or close driver door">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 20V5l8-2 4 4v13H6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8h6v5H9zM14 16h2" stroke="currentColor" stroke-width="1.3"/></svg><span>Door only</span>
+          </button>
+        </div>
+
+        <div class="experience">
+          <div><p class="eyebrow">THE COCKPIT EXPERIENCE</p><h3>From exterior to interior.</h3><p>Open the driver door and let the camera move inside to explore the actual modeled cabin.</p></div>
+          <button class="primary-button" id="enter-cabin">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Open door &amp; enter</span>
+          </button>
+        </div>
+      </section>
+
+      <aside id="config-panel" class="config-panel" aria-label="Vehicle configuration">
+        <div class="panel-heading"><button class="panel-close" id="panel-close" aria-label="Close customization">×</button>
+          <div><p class="eyebrow">DESIGN YOUR CONCEPT</p><h2>Make it yours.</h2></div>
+          <button id="reset" class="text-button">Reset</button>
+        </div>
+
+        <section class="config-section">
+          <div class="section-heading"><h3>01 / Paint finish</h3><span id="paint-current">Sapphire Blue</span></div>
+          <div id="paint-options" class="paint-options" aria-label="Paint finish"></div>
+        </section>
+
+        <section class="config-section">
+          <div class="section-heading"><h3>02 / Wheel design</h3><span id="wheel-current">Twin-spoke</span></div>
+          <div id="wheel-options" class="wheel-options" aria-label="Wheel design"></div>
+        </section>
+
+        <section class="config-section light-section">
+          <div class="section-heading"><h3>03 / Environment</h3><span id="light-current">Studio</span></div>
+          <div class="light-options segmented" id="lighting-options" aria-label="Lighting presets">
+            <button data-light="studio" class="is-active" aria-pressed="true"><span class="lighting-sample studio-sample"></span>Studio</button>
+            <button data-light="daylight" aria-pressed="false"><span class="lighting-sample daylight-sample"></span>Daylight</button>
+            <button data-light="night" aria-pressed="false"><span class="lighting-sample night-sample"></span>Night</button>
+          </div>
+          <label class="switch-row"><span><span class="switch-label">Vehicle lights</span><span class="switch-caption">Toggle LED accents</span></span><input id="headlights" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+        </section>
+        <div class="config-summary">
+          <span class="summary-text" id="summary-text">Sport Coupé · Sapphire Blue · Twin-spoke</span>
+          <span class="saved-note" id="saved-note">Saved on this device</span>
+        </div>
+      </aside>
+    </div>
+    <div class="chapter-nav" aria-label="Showroom chapters"><button data-chapter="0" class="active">01 Introduction</button><button data-chapter="1">02 Sculpted form</button><button data-chapter="2">03 Wheels & detail</button><button data-chapter="3">04 The cockpit</button></div>
+    </div>
+    </section>
+        <section class="intro" aria-labelledby="studio-title">
+      <div><p class="eyebrow">INDEPENDENT AUTOMOTIVE CONCEPT</p><h1 id="studio-title">A drive into <span>design.</span></h1></div>
+      <p>Explore five detailed licensed 3D vehicles, transform their finish, and step inside the cockpit. Every view is rendered in real time.</p>
+    </section>
+
+    <section class="collection" aria-labelledby="collection-title">
+      <div class="collection-header">
+        <div><p class="eyebrow">THE COLLECTION</p><h2 id="collection-title">Five real cars. One studio.</h2></div>
+        <p>Choose a model to load its own geometry and cockpit.</p>
+      </div>
+      <div id="model-options" class="model-options" aria-label="Select concept vehicle"></div>
+    </section>
+
+    <section class="project-info" id="about" aria-label="Project details">
+      <div>
+        <p class="eyebrow">BUILT FOR THE WEB</p>
+        <h2>Design meets engineering.</h2>
+        <p>Original and licensed concept vehicles, real 3D meshes, an interactive camera, material customization, and a hinged cabin door. A portfolio prototype by Varun K, developed with AI assistance.</p>
+      </div>
+      <div class="project-facts">
+        <div><span>Rendering</span><strong>Three.js + WebGL</strong></div>
+        <div><span>Models</span><strong>Original &amp; licensed 3D concepts</strong></div>
+        <div><span>Implementation</span><strong>JavaScript · HTML · CSS</strong></div>
+        <div><span>Preferences</span><strong>Device-local storage</strong></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>MOTION · 3D CAR STUDIO</span><span>Independent BMW-inspired design study. Not affiliated with BMW. Unofficial portfolio demonstration. BMW model by Black Snow, adapted for the web by Alacars.</span><span>BMW M4 F82: <a href="https://sketchfab.com/3d-models/bmw-m4-f82-8e87379f40fd40dcac0a751e22c1a188">Black Snow</a>, <a href="https://alacars.net/lisanslar">Alacars web adaptation</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; modified paint, lights, wheels and door pivot. Other featured assets: Lexus ES Hybrid (GT Cars / Mona x Supercars), Ford Mustang Shelby GT500 (Jiaxing), Mercedes-AMG GT (Yan Carvalho), Audi RS Q8 (DisneyCars). <a href='https://alacars.net/lisanslar'>Adapted models and CC BY 4.0 credits</a>. BMW door and cabin available; the four other cars offer exterior exploration. Other vehicle assets: V12 Grand Tourer, Flagship Luxury Saloon, Electric Luxury Fastback, Luxury Seven-Seat SUV, Mid-Engine Supercar by <a href="https://vinish.dev/free-3d-models/premium-vehicles">Vinish.dev premium vehicles</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; adapted in colour and presentation.</span></footer>
+  <p class="sr-only" role="status" aria-live="polite" id="live-status"></p>
+  <script type="module" src="./studio.js"></script>
+</body>
+</html>
